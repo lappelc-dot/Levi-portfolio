@@ -180,6 +180,7 @@ body {
 }
 
 .landing-portrait-slideshow {
+  grid-area: portraits;
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -232,62 +233,62 @@ body {
   }
 }
 
-.intro-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
+.intro[data-spotlight-mode="intro"] {
+  grid-template-areas: "portraits profile"
+                       "egg egg";
+  row-gap: 44px;
 }
 
-.intro-copy h1 {
-  max-width: 13ch;
-  margin-bottom: 20px;
-  font-size: clamp(38px, 5.4vw, 68px);
-  line-height: 1;
+.teaching-profile {
+  grid-area: profile;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.teaching-profile h1 {
+  max-width: 15ch;
+  margin: 0 0 16px;
+  font-size: clamp(30px, 4.2vw, 54px);
+  line-height: 1.02;
 }
 
 .intro-lead {
-  max-width: 49ch;
-  font-size: clamp(17px, 1.7vw, 20px);
+  font-size: clamp(16px, 1.65vw, 19px);
   line-height: 1.55;
 }
 
 .intro-license {
+  margin-top: 10px;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .intro-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  align-items: center;
+  gap: 0 18px;
+  margin-top: 4px;
 }
 
 .intro-action {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  justify-content: center;
-  padding: 8px 15px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 15px;
+  color: var(--accent);
+  font-size: 14px;
   font-weight: 700;
-  text-decoration: none;
-}
-
-.intro-action-primary {
-  border-color: var(--accent);
-  color: #fff;
-  background: var(--accent);
+  text-underline-offset: 3px;
 }
 
 .intro-action:hover,
 .intro-action:focus-visible {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
 .intro {
@@ -433,30 +434,32 @@ body {
   line-height: 1.55;
 }
 
-.egg-feature {
+.egg-landing {
+  grid-area: egg;
   position: relative;
-  min-height: 118px;
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  justify-self: center;
+  width: min(calc(100% + 104px), calc(100vw - 32px));
+  min-width: 0;
+  padding: 36px 18px 216px;
+  text-align: center;
 }
 
-.egg-feature p {
-  position: relative;
-  z-index: 7;
+.egg-landing .intro-copy {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.egg-headline {
+  margin: 0 0 20px;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  font-style: italic;
-  pointer-events: none;
-}
-
-.egg-feature .egg-drop-stage {
-  inset: 0;
+  font-size: clamp(33px, 5.2vw, 66px);
+  font-weight: 500;
+  line-height: 1.03;
 }
 
 .egg-drop-stage {
   position: absolute;
-  inset: -190px -86px -340px;
+  inset: 0;
   z-index: 6;
   overflow: hidden;
   pointer-events: auto;
@@ -2322,13 +2325,26 @@ p + p {
     scroll-margin-top: 16px;
   }
 
-  .intro-copy,
+  .intro[data-spotlight-mode="intro"] {
+    grid-template-areas: "profile" "portraits" "egg";
+    row-gap: 24px;
+  }
+
   .about-layout .page-copy {
     grid-row: 1;
   }
 
+  .teaching-profile,
   .landing-portrait-slideshow {
-    max-width: 540px;
+    width: min(100%, 540px);
+    justify-self: center;
+  }
+
+  .egg-landing {
+    padding-bottom: 168px;
+  }
+
+  .landing-portrait-slideshow {
     aspect-ratio: 4 / 3;
   }
 

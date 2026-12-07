@@ -459,6 +459,9 @@ if (stage) {
 
   const resize = () => {
     const rect = stage.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      return;
+    }
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
 
@@ -609,6 +612,7 @@ if (stage) {
   createEgg();
   scheduleEgg();
   animate();
-  window.addEventListener("resize", resize);
+  const stageResizeObserver = new ResizeObserver(resize);
+  stageResizeObserver.observe(stage);
   renderer.domElement.addEventListener("pointerdown", handlePointerDown);
 }
