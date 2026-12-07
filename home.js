@@ -112,12 +112,11 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
       window.requestAnimationFrame(() => {
         evidenceSpotlight.classList.remove("is-swapping");
 
-        if (mode === "proof") {
-          evidenceSpotlight.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
+        evidenceSpotlight.querySelector("h1")?.focus({ preventScroll: true });
+        evidenceSpotlight.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
       });
     }, 160);
   };
@@ -139,9 +138,14 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
     copy.className = "spotlight-copy";
     copy.innerHTML = `
       <p class="eyebrow">${cardLabel}</p>
-      <h1>${cardTitle}</h1>
+      <h1 tabindex="-1">${cardTitle}</h1>
       <p>${cardBody}</p>
     `;
+
+    const details = card.querySelector(".proof-details");
+    if (details) {
+      copy.append(details.content.cloneNode(true));
+    }
 
     return [media, copy];
   };

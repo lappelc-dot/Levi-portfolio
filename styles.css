@@ -238,6 +238,58 @@ body {
   max-width: 620px;
 }
 
+.intro-copy h1 {
+  max-width: 13ch;
+  margin-bottom: 20px;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 1;
+}
+
+.intro-lead {
+  max-width: 49ch;
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.55;
+}
+
+.intro-license {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.intro-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intro-action-primary {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.intro-action:hover,
+.intro-action:focus-visible {
+  text-decoration: underline;
+}
+
 .intro {
   transition:
     opacity 220ms ease,
@@ -381,8 +433,25 @@ body {
   line-height: 1.55;
 }
 
-.egg-headline {
+.egg-feature {
   position: relative;
+  min-height: 118px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.egg-feature p {
+  position: relative;
+  z-index: 7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  pointer-events: none;
+}
+
+.egg-feature .egg-drop-stage {
+  inset: 0;
 }
 
 .egg-drop-stage {
@@ -519,6 +588,7 @@ body {
   width: min(1080px, 100%);
   display: grid;
   gap: 24px;
+  scroll-margin-top: 138px;
 }
 
 .proof-heading {
@@ -2181,4 +2251,166 @@ p + p {
 
 .site-nav a[href="m3u1a1.html"] {
   display: none;
+}
+
+
+@media (max-width: 800px) {
+  .home-page,
+  .resume-page,
+  .page-shell-simple {
+    justify-content: flex-start;
+    gap: 34px;
+    padding: 20px 18px 56px;
+  }
+
+  .site-header {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .header-location {
+    position: static;
+    order: 1;
+    width: auto;
+    gap: 6px;
+  }
+
+  .header-location .mini-globe {
+    width: 25px;
+    height: 25px;
+  }
+
+  .header-location span {
+    display: inline;
+    margin-inline-start: 3px;
+    font-size: 14px;
+  }
+
+  .site-nav {
+    width: min(100%, 380px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    perspective: none;
+  }
+
+  .nav-link {
+    min-width: 0;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 6px 2px;
+    transform: none;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current="page"] {
+    transform: none;
+  }
+
+  .intro,
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .intro,
+  .proof-shelf {
+    scroll-margin-top: 16px;
+  }
+
+  .intro-copy,
+  .about-layout .page-copy {
+    grid-row: 1;
+  }
+
+  .landing-portrait-slideshow {
+    max-width: 540px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .spotlight-media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .proof-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+
+  .about-layout {
+    padding-top: 0;
+  }
+
+  .about-drawer-stack {
+    position: static;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-image-drawer,
+  .about-image-drawer:hover,
+  .about-image-drawer:focus-within {
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    transform: none;
+  }
+
+  .about-image-drawer figcaption {
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .about-drawer-slides {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    opacity: 1;
+    transform: none;
+  }
+
+  .resume-sheet {
+    padding: clamp(16px, 4vw, 36px);
+  }
+
+  .resume-hero,
+  .resume-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .resume-contact {
+    min-width: 0;
+    padding-top: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-main,
+  .resume-sidebar {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .resume-sidebar {
+    position: static;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .contact-list a {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
 }
