@@ -2430,3 +2430,224 @@ p + p {
     overflow-wrap: anywhere;
   }
 }
+
+.desk-showcase-card,
+.radial-showcase-card {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 14px 30px rgba(31, 41, 51, 0.07);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.desk-showcase-card {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  cursor: pointer;
+}
+
+.desk-showcase-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(47, 111, 115, 0.14);
+}
+
+.desk-showcase-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-right: 1px solid var(--line);
+}
+
+.desk-showcase-copy,
+.radial-showcase-copy {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(18px, 3.5vw, 38px);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.desk-showcase-title,
+.radial-showcase-title {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  line-height: 1.05;
+}
+
+.desk-showcase-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.desk-showcase-card:hover .desk-showcase-action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.radial-showcase-card {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  scroll-margin-top: 138px;
+}
+
+.radial-showcase-copy p,
+.radial-showcase-title {
+  margin: 0;
+}
+
+.radial-showcase-category {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.radial-showcase-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+  align-self: stretch;
+  align-content: center;
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 25px);
+  border-left: 1px solid var(--line);
+  background: #e9ede8;
+}
+
+.radial-shot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #cdd7ce;
+  border-radius: 6px;
+  background: #f7f8f4;
+}
+
+.radial-shot-launcher {
+  grid-row: span 2;
+}
+
+.radial-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 740px) {
+  .radial-showcase-card {
+    grid-template-columns: 1fr;
+  }
+
+  .radial-showcase-media {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+html:has(.desk-samples[open]) {
+  overflow: hidden;
+}
+
+.desk-samples {
+  width: min(1180px, calc(100% - 32px));
+  height: min(860px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 72px rgba(31, 41, 51, 0.25);
+}
+
+.desk-samples::backdrop {
+  background: rgba(31, 41, 51, 0.56);
+}
+
+.desk-samples-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.desk-samples-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 8px clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+
+.desk-samples-header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(18px, 2.5vw, 25px);
+  line-height: 1.15;
+}
+
+.desk-samples-close {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.desk-samples-close:hover {
+  border-color: var(--accent);
+}
+
+.desk-showcase-card:focus-visible,
+.desk-samples-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.desk-samples-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fffdf7;
+}
+
+@media (max-width: 620px) {
+  .desk-showcase-card {
+    grid-template-columns: 1fr;
+  }
+
+  .desk-showcase-card img {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .desk-samples {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 16px);
+  }
+}

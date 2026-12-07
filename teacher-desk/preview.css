@@ -1,0 +1,90 @@
+.preview-topbar.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preview-year {
+  margin: 0;
+  text-align: right;
+}
+
+#top {
+  scroll-margin-top: 70px;
+}
+
+#teacher-desk-preview button:focus-visible,
+#teacher-desk-preview a:focus-visible,
+#teacher-desk-preview summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+#teacher-desk-preview .desk-selector button:focus-visible {
+  outline-color: white;
+}
+
+@media (max-width: 900px) {
+  #teacher-desk-preview .desk-selector {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .preview-topbar.topbar {
+    min-height: 56px;
+    height: auto;
+    padding: 8px 12px;
+  }
+
+  #teacher-desk-preview .rail {
+    padding: 16px;
+  }
+
+  #teacher-desk-preview .rail h1 {
+    font-size: 26px;
+  }
+
+  #teacher-desk-preview .rail h1 br {
+    display: none;
+  }
+
+  #teacher-desk-preview .rail h1 span {
+    display: inline-block;
+    margin: 0 0 0 0.4em;
+  }
+
+  #teacher-desk-preview .desk-selector {
+    margin-top: 12px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  #teacher-desk-preview .desk-selector-group + .desk-selector-group {
+    padding: 0 0 0 8px;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  #teacher-desk-preview .content {
+    padding-block: 20px;
+  }
+
+  #teacher-desk-preview .lesson-shell .hero {
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+
+  #teacher-desk-preview .desk-grade-grid,
+  #teacher-desk-preview .desk-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #teacher-desk-preview .hero h2 {
+    font-size: clamp(28px, 9vw, 38px);
+  }
+
+  #teacher-desk-preview .page-book {
+    min-width: 0;
+  }
+}

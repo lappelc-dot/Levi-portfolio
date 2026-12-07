@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Levi Caribou Lappe | English Language Arts Teacher</title>
     <meta name="description" content="Classroom work and résumé for Levi Caribou Lappe, a licensed English language arts teacher based in South Korea.">
-    <link rel="stylesheet" href="styles.css?v=open-egg-stage">
+    <link rel="stylesheet" href="styles.css?v=radial-images">
   </head>
   <body>
     <main class="page-shell home-page" aria-label="Portfolio homepage">
@@ -73,7 +73,7 @@
               Every book is a bird's egg.
             </h2>
             <p>
-              Student's aren't birds&mdash;they're definitely not eggs&mdash;yet there is
+              Students aren't birds&mdash;they're definitely not eggs&mdash;yet there is
               something yolky about a young person's imagination.
             </p>
             <p>
@@ -196,10 +196,51 @@
             </div>
           </article>
         </div>
+        <button type="button" class="desk-showcase-card" data-desk-open aria-haspopup="dialog" aria-controls="teacher-desk-samples" aria-labelledby="desk-showcase-title desk-showcase-action" aria-describedby="desk-showcase-description">
+          <img src="resources/images/Projects/teacher-desk-preview.webp" width="1200" height="492" loading="lazy" decoding="async" alt="">
+          <span class="desk-showcase-copy">
+            <span class="desk-showcase-title" id="desk-showcase-title">Teacher’s Desk</span>
+            <span id="desk-showcase-description">I built Teacher’s Desk to help my colleagues plan fiction and nonfiction lessons across Grades 1–4. Teachers can choose a grade and week to find reading assignments, discussion prompts, and teaching notes in one place.</span>
+            <span class="desk-showcase-action" id="desk-showcase-action">Open interactive preview <span aria-hidden="true">→</span></span>
+          </span>
+        </button>
+
+        <article class="radial-showcase-card" id="radial" aria-labelledby="radial-heading">
+          <div class="radial-showcase-copy">
+            <p class="radial-showcase-category">Windows classroom toolkit</p>
+            <h3 class="radial-showcase-title" id="radial-heading">Radial</h3>
+            <p>I designed and built Radial for my classes at Twinkle English Academy. Its circular launcher keeps timers, attention cues, and seating charts within reach during a lesson.</p>
+            <p>In the teacher view, I can log attendance, vocabulary results, and student observations alongside what we covered. Radial brings those entries together into class notes I can copy after the lesson.</p>
+          </div>
+
+          <figure class="radial-showcase-media" aria-label="Radial screenshots">
+            <div class="radial-shot radial-shot-launcher">
+              <img src="resources/images/Projects/Radial/radial-launcher-expanded.png" width="1144" height="1123" loading="lazy" decoding="async" alt="Circular Radial launcher with seven classroom tools around its central R mark.">
+            </div>
+            <div class="radial-shot">
+              <img src="resources/images/Projects/Radial/seating-chart-demo.png" width="2760" height="1920" loading="lazy" decoding="async" alt="Editable seating chart showing a fictional class and its attendance count.">
+            </div>
+            <div class="radial-shot">
+              <img src="resources/images/Projects/Radial/lesson-timer.png" width="1100" height="524" loading="lazy" decoding="async" alt="Student-facing countdown showing seven minutes and thirty seconds.">
+            </div>
+          </figure>
+        </article>
       </section>
     </main>
+    <dialog class="desk-samples" id="teacher-desk-samples" aria-labelledby="desk-samples-heading">
+      <div class="desk-samples-inner">
+        <header class="desk-samples-header">
+          <h2 id="desk-samples-heading">Teacher’s Desk preview</h2>
+          <form method="dialog">
+            <button type="submit" class="desk-samples-close" autofocus>Close</button>
+          </form>
+        </header>
+        <iframe class="desk-samples-frame" title="Interactive Teacher Desk lessons" data-src="teacher-desk/index.html?v=classroom-lessons"></iframe>
+      </div>
+    </dialog>
     <script type="module" src="globe.js"></script>
     <script type="module" src="egg-drop.js?v=full-width-egg-scene"></script>
     <script src="home.js?v=classroom-work-20261207"></script>
+    <script type="module" src="desk-samples.js?v=embedded-desk"></script>
   </body>
 </html>
