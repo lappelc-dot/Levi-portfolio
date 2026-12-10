@@ -7,6 +7,7 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
   const introNodes = Array.from(evidenceSpotlight.childNodes);
   let currentMode = "intro";
   let spotlightTimerId;
+  let swapTimerId;
 
   const clearSpotlightTimer = () => {
     window.clearInterval(spotlightTimerId);
@@ -15,9 +16,13 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
 
   const setActiveCard = (activeCard) => {
     spotlightCards.forEach((card) => {
-      card.classList.toggle("is-selected", card === activeCard);
+      const selected = card === activeCard;
+      card.classList.toggle("is-selected", selected);
+      if (card.hasAttribute("data-team-spotlight")) {
+        card.setAttribute("aria-pressed", String(selected));
+      }
     });
-    spotlightReturn.classList.toggle("is-visible", Boolean(activeCard));
+    spotlightReturn.classList.toggle("is-visible", Boolean(activeCard && !activeCard.dataset.teamSpotlight));
   };
 
   const cycleSpotlightImages = () => {
@@ -92,7 +97,8 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
   const replaceSpotlight = (nodes, mode, activeCard = null) => {
     evidenceSpotlight.classList.add("is-swapping");
 
-    window.setTimeout(() => {
+    window.clearTimeout(swapTimerId);
+    swapTimerId = window.setTimeout(() => {
       clearSpotlightTimer();
 
       if (currentMode === "intro") {
@@ -154,8 +160,19 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
     replaceSpotlight(introNodes, "intro");
   };
 
-  const showProof = (card) => {
-    replaceSpotlight(buildProofSpotlight(card), "proof", card);
+  const showSpotlight = (card) => {
+    const template = document.getElementById(card.dataset.teamSpotlight);
+    if (!template) {
+      replaceSpotlight(buildProofSpotlight(card), "proof", card);
+      return;
+    }
+
+    const copy = template.content.cloneNode(true);
+    copy.querySelector("[data-team-return]").addEventListener("click", showIntro);
+    const media = card.querySelector("[data-team-media]").cloneNode(true);
+    media.classList.add("team-spotlight-media");
+    const nodes = card.hasAttribute("data-spotlight-copy-first") ? [copy, media] : [media, copy];
+    replaceSpotlight(nodes, "team", card);
   };
 
   const handleKeyboardClick = (event, action) => {
@@ -168,10 +185,12 @@ if (evidenceSpotlight && spotlightCards.length > 0 && spotlightReturn) {
   };
 
   spotlightCards.forEach((card) => {
-    card.addEventListener("click", () => showProof(card));
-    card.addEventListener("keydown", (event) => {
-      handleKeyboardClick(event, () => showProof(card));
-    });
+    card.addEventListener("click", () => showSpotlight(card));
+    if (card.tagName !== "BUTTON") {
+      card.addEventListener("keydown", (event) => {
+        handleKeyboardClick(event, () => showSpotlight(card));
+      });
+    }
   });
 
   spotlightReturn.addEventListener("click", showIntro);

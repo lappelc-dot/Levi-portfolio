@@ -1,15 +1,21 @@
-const opener = document.querySelector("[data-desk-open]");
+const spotlight = document.querySelector("[data-evidence-spotlight]");
 const dialog = document.querySelector("#teacher-desk-samples");
 const frame = dialog.querySelector("iframe");
 
-opener.addEventListener("click", () => {
+let opener;
+
+spotlight.addEventListener("click", (event) => {
+  const button = event.target instanceof Element && event.target.closest("[data-desk-open]");
+  if (!button) return;
+
+  opener = button;
   if (!frame.hasAttribute("src")) {
     frame.src = frame.dataset.src;
   }
   dialog.showModal();
 });
 
-dialog.addEventListener("close", () => opener.focus({ preventScroll: true }));
+dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 
 window.addEventListener("message", (event) => {
   if (

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Levi Caribou Lappe | English Language Arts Teacher</title>
     <meta name="description" content="Classroom work and résumé for Levi Caribou Lappe, a licensed English language arts teacher based in South Korea.">
-    <link rel="stylesheet" href="styles.css?v=radial-images">
+    <link rel="stylesheet" href="styles.css?v=team-card-pair">
   </head>
   <body>
     <main class="page-shell home-page" aria-label="Portfolio homepage">
@@ -196,35 +196,72 @@
             </div>
           </article>
         </div>
-        <button type="button" class="desk-showcase-card" data-desk-open aria-haspopup="dialog" aria-controls="teacher-desk-samples" aria-labelledby="desk-showcase-title desk-showcase-action" aria-describedby="desk-showcase-description">
-          <img src="resources/images/Projects/teacher-desk-preview.webp" width="1200" height="492" loading="lazy" decoding="async" alt="">
-          <span class="desk-showcase-copy">
-            <span class="desk-showcase-title" id="desk-showcase-title">Teacher’s Desk</span>
-            <span id="desk-showcase-description">I built Teacher’s Desk to help my colleagues plan fiction and nonfiction lessons across Grades 1–4. Teachers can choose a grade and week to find reading assignments, discussion prompts, and teaching notes in one place.</span>
-            <span class="desk-showcase-action" id="desk-showcase-action">Open interactive preview <span aria-hidden="true">→</span></span>
-          </span>
-        </button>
+      </section>
 
-        <article class="radial-showcase-card" id="radial" aria-labelledby="radial-heading">
-          <div class="radial-showcase-copy">
-            <p class="radial-showcase-category">Windows classroom toolkit</p>
-            <h3 class="radial-showcase-title" id="radial-heading">Radial</h3>
+      <section class="proof-shelf" id="team-contributions" aria-labelledby="team-contributions-heading">
+        <div class="proof-heading">
+          <h2 id="team-contributions-heading">Team Contributions &amp; Resources</h2>
+        </div>
+
+        <div class="team-contribution-grid">
+          <button type="button" class="team-card desk-showcase-card" data-spotlight-card data-team-spotlight="teacher-desk-spotlight" aria-pressed="false" aria-labelledby="desk-showcase-title desk-showcase-action" aria-describedby="desk-showcase-description">
+            <span class="desk-showcase-copy">
+              <span class="team-card-category">Curriculum resources</span>
+              <span class="desk-showcase-title" id="desk-showcase-title">Teacher’s Desk</span>
+              <span id="desk-showcase-description">I built Teacher’s Desk to help my colleagues plan fiction and nonfiction lessons across Grades 1–4. Teachers can choose a grade and week to find reading assignments, discussion prompts, and teaching notes in one place.</span>
+              <span class="team-card-action" id="desk-showcase-action">View project <span aria-hidden="true">→</span></span>
+            </span>
+            <span class="desk-showcase-media">
+              <img data-team-media src="resources/images/Projects/teacher-desk-preview.webp" width="1200" height="492" loading="lazy" decoding="async" alt="Teacher’s Desk lesson plan with grade, session, and week controls.">
+            </span>
+          </button>
+
+          <button type="button" class="team-card radial-showcase-card" id="radial" data-spotlight-card data-team-spotlight="radial-spotlight" data-spotlight-copy-first aria-pressed="false" aria-labelledby="radial-heading radial-showcase-action" aria-describedby="radial-showcase-description">
+            <span class="radial-showcase-copy">
+              <span class="team-card-category">Windows classroom toolkit</span>
+              <span class="radial-showcase-title" id="radial-heading">Radial</span>
+              <span id="radial-showcase-description">I designed and built Radial for my classes at Twinkle English Academy. It brings together tools for running a lesson and keeping track of attendance, vocabulary results, and class notes.</span>
+              <span class="team-card-action" id="radial-showcase-action">View project <span aria-hidden="true">→</span></span>
+            </span>
+
+            <span class="radial-showcase-media" data-team-media role="group" aria-label="Radial screenshots">
+              <span class="radial-shot radial-shot-launcher">
+                <img src="resources/images/Projects/Radial/radial-launcher-expanded.png" width="1144" height="1123" loading="lazy" decoding="async" alt="Circular Radial launcher with seven classroom tools around its central R mark.">
+              </span>
+              <span class="radial-shot">
+                <img src="resources/images/Projects/Radial/seating-chart-demo.png" width="2760" height="1920" loading="lazy" decoding="async" alt="Editable seating chart showing a fictional class and its attendance count.">
+              </span>
+              <span class="radial-shot">
+                <img src="resources/images/Projects/Radial/lesson-timer.png" width="1100" height="524" loading="lazy" decoding="async" alt="Student-facing countdown showing seven minutes and thirty seconds.">
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <template id="teacher-desk-spotlight">
+          <div class="spotlight-copy team-spotlight-copy">
+            <p class="eyebrow">Curriculum resources</p>
+            <h1 tabindex="-1">Teacher’s Desk</h1>
+            <p>I built Teacher’s Desk to help my colleagues plan fiction and nonfiction lessons across Grades 1–4. Teachers can choose a grade and week to find reading assignments, discussion prompts, and teaching notes in one place.</p>
+            <p>The six sample lessons show how the weekly plans connect to reading guides, book profiles, and historical background that teachers can bring into class.</p>
+            <div class="team-spotlight-actions">
+              <button type="button" class="team-spotlight-button" data-desk-open aria-haspopup="dialog" aria-controls="teacher-desk-samples">Open interactive preview</button>
+              <button type="button" class="team-spotlight-button" data-team-return>Return to introduction</button>
+            </div>
+          </div>
+        </template>
+
+        <template id="radial-spotlight">
+          <div class="spotlight-copy team-spotlight-copy">
+            <p class="eyebrow">Windows classroom toolkit</p>
+            <h1 tabindex="-1">Radial</h1>
             <p>I designed and built Radial for my classes at Twinkle English Academy. Its circular launcher keeps timers, attention cues, and seating charts within reach during a lesson.</p>
             <p>In the teacher view, I can log attendance, vocabulary results, and student observations alongside what we covered. Radial brings those entries together into class notes I can copy after the lesson.</p>
+            <div class="team-spotlight-actions">
+              <button type="button" class="team-spotlight-button" data-team-return>Return to introduction</button>
+            </div>
           </div>
-
-          <figure class="radial-showcase-media" aria-label="Radial screenshots">
-            <div class="radial-shot radial-shot-launcher">
-              <img src="resources/images/Projects/Radial/radial-launcher-expanded.png" width="1144" height="1123" loading="lazy" decoding="async" alt="Circular Radial launcher with seven classroom tools around its central R mark.">
-            </div>
-            <div class="radial-shot">
-              <img src="resources/images/Projects/Radial/seating-chart-demo.png" width="2760" height="1920" loading="lazy" decoding="async" alt="Editable seating chart showing a fictional class and its attendance count.">
-            </div>
-            <div class="radial-shot">
-              <img src="resources/images/Projects/Radial/lesson-timer.png" width="1100" height="524" loading="lazy" decoding="async" alt="Student-facing countdown showing seven minutes and thirty seconds.">
-            </div>
-          </figure>
-        </article>
+        </template>
       </section>
     </main>
     <dialog class="desk-samples" id="teacher-desk-samples" aria-labelledby="desk-samples-heading">
@@ -240,7 +277,7 @@
     </dialog>
     <script type="module" src="globe.js"></script>
     <script type="module" src="egg-drop.js?v=full-width-egg-scene"></script>
-    <script src="home.js?v=classroom-work-20261207"></script>
-    <script type="module" src="desk-samples.js?v=embedded-desk"></script>
+    <script src="home.js?v=team-contributions"></script>
+    <script type="module" src="desk-samples.js?v=team-contributions"></script>
   </body>
 </html>
